@@ -1,0 +1,49 @@
+package ID27740.Q4;
+
+public class Invoice extends Inspection {
+    private String invoiceNo;
+    private double invoiceAmount;
+
+    public Invoice(int id, String createdDate, String updatedDate,
+                   String orgName, String orgCode, String contactEmail,
+                   String deptName, String deptCode,
+                   String supplierName, String supplierTIN, String contact,
+                   String productName, double unitPrice, int quantity,
+                   String poNumber, String orderDate, double totalAmount,
+                   String deliveryDate, String deliveredBy,
+                   String inspectorName, String status, String remarks,
+                   String invoiceNo, double invoiceAmount) {
+        super(id, createdDate, updatedDate, orgName, orgCode, contactEmail,
+                deptName, deptCode, supplierName, supplierTIN, contact,
+                productName, unitPrice, quantity,
+                poNumber, orderDate, totalAmount,
+                deliveryDate, deliveredBy,
+                inspectorName, status, remarks);
+        setInvoiceNo(invoiceNo);
+        setInvoiceAmount(invoiceAmount);
+    }
+
+    public String getInvoiceNo() {
+        return invoiceNo;
+    }
+
+    public void setInvoiceNo(String invoiceNo) {
+        if (invoiceNo == null || invoiceNo.trim().isEmpty()) {
+            throw new IllegalArgumentException("Invoice number cannot be empty");
+        }
+        this.invoiceNo = invoiceNo;
+    }
+
+    public double getInvoiceAmount() {
+        return invoiceAmount;
+    }
+
+    public void setInvoiceAmount(double invoiceAmount) {
+        if (invoiceAmount <= 0) {
+            throw new IllegalArgumentException("Invoice amount must be > 0");
+        }
+        this.invoiceAmount = invoiceAmount;
+    }
+}
+
+
